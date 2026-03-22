@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>View Employees</title>
+
+<style>
+body{
+font-family: Arial;
+background:#f4f6f9;
+padding:40px;
+}
+
+h2{
+text-align:center;
+}
+
+#search{
+padding:10px;
+width:300px;
+margin-bottom:20px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+}
+
+th,td{
+padding:12px;
+border:1px solid #ddd;
+text-align:center;
+}
+
+th{
+background:#4e73df;
+color:white;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>All Employees</h2>
+
+<center>
+<input type="text" id="search" placeholder="Search Employee ID or Name" onkeyup="searchEmployee()">
+</center>
+
+<table>
+
+<thead>
+<tr>
+<th>Employee ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Role</th>
+<th>Total Salary</th>
+</tr>
+</thead>
+
+<tbody id="employeeTable"></tbody>
+
+</table>
+
+<script>
+
+fetch("/api/employees")
+.then(res=>res.json())
+.then(data=>{
+
+let table=document.getElementById("employeeTable");
+
+data.forEach(emp=>{
+
+let salary = emp.basic + emp.hra + emp.da - emp.deductions;
+
+table.innerHTML += `
+<tr>
+<td>${emp.employeeId}</td>
+<td>${emp.firstName} ${emp.lastName}</td>
+<td>${emp.email}</td>
+<td>${emp.role}</td>
+<td>₹ ${salary}</td>
+</tr>
+`;
+
+});
+
+});
+
+function searchEmployee(){
+
+let input=document.getElementById("search").value.toLowerCase();
+
+let rows=document.querySelectorAll("#employeeTable tr");
+
+rows.forEach(row=>{
+
+let text=row.innerText.toLowerCase();
+
+row.style.display=text.includes(input) ? "" : "none";
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

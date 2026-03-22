@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-container">
+    <div class="login-card">
+        <h2>Admin Login</h2>
+
+        <input type="text" id="adminId" placeholder="Admin ID">
+        <input type="password" id="adminPassword" placeholder="Password">
+
+        <button class="btn admin-btn" onclick="adminLogin()">
+            Login
+        </button>
+
+        <p class="back-link">
+            <a href="index.html">← Back to Home</a>
+        </p>
+    </div>
+</div>
+
+<script>
+function adminLogin() {
+
+    const data = {
+        employeeId: document.getElementById("adminId").value,
+        password: document.getElementById("adminPassword").value
+    };
+
+    fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    })
+    .then(res => {
+        if(res.ok) {
+            return res.json();
+        } else {
+            throw new Error("Invalid");
+        }
+    })
+    .then(user => {
+
+        if(user.role === "ADMIN") {
+            window.location.href = "admin-dashboard.html";
+        } else {
+            alert("Not an Admin ❌");
+        }
+
+    })
+    .catch(() => {
+        alert("Invalid Credentials ❌");
+    });
+}
+</script>
+
+</body>
+</html>

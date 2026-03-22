@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Update Employee</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-container">
+    <div class="login-card">
+        <h2>Update Employee</h2>
+
+        <input type="text" id="employeeId" placeholder="Employee ID (Ex: EMP1001)">
+        <input id="basic" placeholder="New Basic Salary">
+        <input id="hra" placeholder="New HRA">
+        <input id="da" placeholder="New DA">
+        <input id="deductions" placeholder="New Deductions">
+
+        <button class="btn admin-btn" onclick="updateEmployee()">
+            Update
+        </button>
+
+        <p class="back-link">
+            <a href="admin-dashboard.html">← Back</a>
+        </p>
+    </div>
+</div>
+
+<script>
+function updateEmployee() {
+
+    const empId = document.getElementById("employeeId").value;
+
+    const data = {
+        basic: document.getElementById("basic").value,
+        hra: document.getElementById("hra").value,
+        da: document.getElementById("da").value,
+        deductions: document.getElementById("deductions").value
+    };
+
+    fetch("/api/employees/" + empId, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    })
+    .then(res => {
+        if(res.ok){
+            alert("Employee Updated Successfully ✅");
+        } else {
+            alert("Employee Not Found ❌");
+        }
+    });
+}
+</script>
+
+</body>
+</html>

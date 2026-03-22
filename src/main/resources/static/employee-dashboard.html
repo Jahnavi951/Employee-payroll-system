@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<title>Employee Dashboard</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(120deg,#2980b9,#2ecc71);
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.card{
+background:white;
+padding:30px;
+width:400px;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+button{
+padding:12px;
+width:100%;
+border:none;
+margin-top:15px;
+border-radius:6px;
+cursor:pointer;
+font-size:16px;
+}
+
+.download{
+background:#4e73df;
+color:white;
+}
+
+.logout{
+background:#2ecc71;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2 id="empName">Employee</h2>
+
+<p id="empRole"></p>
+
+<p>Basic Salary: ₹ <span id="basic"></span></p>
+<p>HRA: ₹ <span id="hra"></span></p>
+<p>DA: ₹ <span id="da"></span></p>
+<p>Deductions: ₹ <span id="deductions"></span></p>
+<p><b>Net Salary: ₹ <span id="netSalary"></span></b></p>
+
+<button class="download" onclick="downloadPayslip()">Download Payslip</button>
+
+<button class="logout" onclick="logout()">Logout</button>
+
+</div>
+
+<script>
+
+const empId = localStorage.getItem("employeeId");
+
+fetch("/api/employees/"+empId)
+.then(res=>res.json())
+.then(emp=>{
+
+document.getElementById("empName").innerText =
+emp.firstName+" "+emp.lastName;
+
+document.getElementById("empRole").innerText =
+"Employee ID: "+emp.employeeId;
+
+document.getElementById("basic").innerText = emp.basic;
+document.getElementById("hra").innerText = emp.hra;
+document.getElementById("da").innerText = emp.da;
+document.getElementById("deductions").innerText = emp.deductions;
+document.getElementById("netSalary").innerText = emp.netSalary;
+});
+
+function downloadPayslip(){
+
+const { jsPDF } = window.jspdf;
+
+const doc = new jsPDF();
+
+let name=document.getElementById("empName").innerText;
+let basic=document.getElementById("basic").innerText;
+let hra=document.getElementById("hra").innerText;
+let da=document.getElementById("da").innerText;
+let deductions=document.getElementById("deductions").innerText;
+let netSalary=document.getElementById("netSalary").innerText;
+
+
+doc.text("Employee Payslip",20,20);
+doc.text("Name: "+name,20,40);
+doc.text("Basic Salary: "+basic,20,60);
+doc.text("HRA: "+hra,20,70);
+doc.text("DA: "+da,20,80);
+doc.text("Deductions: "+deductions,20,90);
+doc.text("Net Salary: "+netSalary,20,100);
+
+doc.save("payslip.pdf");
+
+}
+
+function logout(){
+window.location.href="index.html";
+}
+
+</script>
+
+</body>
+</html>

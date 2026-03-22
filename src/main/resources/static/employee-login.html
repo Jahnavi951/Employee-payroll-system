@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-container">
+    <div class="login-card">
+        <h2>Employee Login</h2>
+
+        <input type="text" id="empId" placeholder="Employee ID">
+        <input type="password" id="empPassword" placeholder="Password">
+
+        <button class="btn employee-btn" onclick="employeeLogin()">
+            Login
+        </button>
+
+        <p class="back-link">
+            <a href="index.html">← Back to Home</a>
+        </p>
+    </div>
+</div>
+
+<script>
+function employeeLogin() {
+
+    const data = {
+        employeeId: document.getElementById("empId").value,
+        password: document.getElementById("empPassword").value
+    };
+
+    fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    })
+    .then(res => {
+        if(res.ok){
+            return res.json();
+        } else {
+            throw new Error("Invalid");
+        }
+    })
+    .then(user => {
+
+        if(user.role === "EMPLOYEE") {
+
+            // Store logged-in employeeId
+            localStorage.setItem("employeeId", user.employeeId);
+
+            window.location.href = "employee-dashboard.html";
+        } else {
+            alert("Not an Employee ❌");
+        }
+    })
+    .catch(() => {
+        alert("Invalid Credentials ❌");
+    });
+}
+</script>
+
+</body>
+</html>

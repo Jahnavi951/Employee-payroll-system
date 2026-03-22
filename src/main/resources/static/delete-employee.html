@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Employee</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-container">
+    <div class="login-card">
+        <h2>Delete Employee</h2>
+
+        <input type="text" id="employeeId" placeholder="Employee ID (Ex: EMP1001)">
+
+        <button class="btn admin-btn" onclick="deleteEmployee()">
+            Delete
+        </button>
+
+        <p class="back-link">
+            <a href="admin-dashboard.html">← Back</a>
+        </p>
+    </div>
+</div>
+
+<script>
+function deleteEmployee() {
+
+    const empId = document.getElementById("employeeId").value;
+
+    fetch("/api/employees/" + empId, {
+        method: "DELETE"
+    })
+    .then(res => {
+        if(res.ok){
+            alert("Employee Deleted Successfully ✅");
+        } else {
+            alert("Employee Not Found ❌");
+        }
+    });
+}
+</script>
+
+</body>
+</html>
